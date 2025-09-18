@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GreenSteps — Practical Tips for Sustainable Living</title>
+  <meta name="description" content="Simple, actionable tips for sustainable living at home, on the go, and in your community." />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #1b1b1b;
+      --muted: #666;
+      --brand: #2e7d32; /* deep green */
+      --brand-2: #a5d6a7; /* light green */
+      --card: #f7f9f8;
+      --border: #e4efe7;
+      --accent: #1565c0; /* link blue */
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0f1113;
+        --text: #e9eef2;
+        --muted: #9aa6b2;
+        --brand: #7bd389;
+        --brand-2: #244a2a;
+        --card: #151a17;
+        --border: #223126;
+        --accent: #7bb5ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* Layout */
+    .container{
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    header.site-header{
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--brand-2), transparent 90%);
+      padding: 1rem 0;
+    }
+    .site-header-inner{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand{
+      display: flex; align-items: center; gap: .75rem;
+      text-decoration: none; color: var(--text);
+    }
+    .logo{
+      width: 42px; height: 42px; border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, var(--brand) 0 40%, #1b5e20 41% 100%);
+      box-shadow: 0 2px 10px rgba(0,0,0,.2) inset;
+    }
+    .brand h1{ font-size: 1.25rem; margin: 0; }
+    nav a{
+      text-decoration: none; color: var(--text);
+      padding: .5rem .75rem; border-radius: .75rem; border: 1px solid transparent;
+    }
+    nav a:hover{ border-color: var(--border); background: var(--card); }
+
+    .skip-link{
+      position: absolute; left: -999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+    }
+    .skip-link:focus{ left: 1rem; top: 1rem; width: auto; height: auto; padding: .5rem .75rem; background: var(--card); border-radius: .5rem; outline: 2px solid var(--accent); }
+
+    aside{
+      position: sticky; top: 1rem; height: max-content;
+      border: 1px solid var(--border); background: var(--card);
+      border-radius: 1rem; padding: 1rem;
+    }
+    aside h2{ font-size: 1rem; margin: 0 0 .5rem; color: var(--brand); }
+    .toc{ list-style: none; padding: 0; margin: 0; }
+    .toc li{ margin: .25rem 0; }
+    .toc a{ color: var(--accent); text-decoration: none; }
+    .toc a:hover{ text-decoration: underline; }
+
+    main{
+      min-width: 0; /* fix overflow of grid children */
+    }
+    section{ margin: 1rem 0 2rem; }
+    section h2{ margin: 0 0 .25rem; }
+    .kicker{ color: var(--muted); font-size: .95rem; margin: 0 0 .75rem; }
+
+    .grid{
+      display: grid; gap: 1rem; grid-template-columns: repeat(12, 1fr);
+    }
+    .card{
+      grid-column: span 6;
+      border: 1px solid var(--border); background: var(--card);
+      border-radius: 1rem; padding: 1rem;
+    }
+    .card h3{ margin-top: 0; }
+    .badge{
+      display: inline-block; padding: .15rem .5rem; border-radius: 999px;
+      font-size: .75rem; border: 1px solid var(--border); background: #fff2; color: var(--brand);
+    }
+    .tips{ padding-left: 1.25rem; }
+
+    details{
+      border: 1px dashed var(--border); border-radius: .75rem; padding: .5rem .75rem; background: transparent;
+    }
+    details + details{ margin-top: .5rem; }
+    summary{ cursor: pointer; font-weight: 600; }
+
+    .infobox{
+      border-left: 4px solid var(--brand); background: linear-gradient(90deg, var(--brand-2), transparent);
+      padding: .75rem 1rem; border-radius: .75rem; margin: 1rem 0;
+    }
+
+    .kpi{
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .kpi div{ min-width: 180px; border: 1px solid var(--border); background: var(--card); border-radius: .75rem; padding: .75rem 1rem; }
+    .kpi strong{ display:block; font-size: 1.25rem; }
+
+    footer{
+      border-top: 1px solid var(--border);
+      padding: 2rem 1rem; margin-top: 2rem;
+      background: linear-gradient(0deg, var(--brand-2), transparent 70%);
+    }
+    .footer-inner{ max-width: 1200px; margin: 0 auto; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    .footnote{ color: var(--muted); font-size: .9rem; }
+
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    @media (max-width: 900px){
+      .container{ grid-template-columns: 1fr; }
+      aside{ position: static; order: 2; }
+      main{ order: 1; }
+      .card{ grid-column: span 12; }
+      .footer-inner{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="site-header-inner">
+      <a class="brand" href="#top">
+        <div aria-hidden="true" class="logo"></div>
+        <h1>GreenSteps <span class="sr-only">— Sustainable Living Tips</span></h1>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#quick-wins">Quick Wins</a>
+        <a href="#home">At Home</a>
+        <a href="#travel">On the Go</a>
+        <a href="#community">Community</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container" id="top">
+    <aside aria-label="Page outline">
+      <h2>On this page</h2>
+      <ul class="toc">
+        <li><a href="#quick-wins">Quick Wins</a></li>
+        <li><a href="#home">At Home</a></li>
+        <li><a href="#travel">On the Go</a></li>
+        <li><a href="#community">In the Community</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+      <div class="infobox" role="note">
+        <strong>Tip:</strong> Start small. Pick two actions this week and build from there.
+      </div>
+      <details>
+        <summary>Why it matters</summary>
+        <p>Everyday choices—from food to transport—add up. Reducing waste and emissions saves money, improves health, and protects ecosystems.</p>
+      </details>
+      <details>
+        <summary>Track your progress</summary>
+        <p>Keep a simple note: what you changed, how often, and savings (₦, water, kWh). Review monthly.</p>
+      </details>
+    </aside>
+
+    <main id="main" role="main">
+      <section id="quick-wins">
+        <h2>Quick Wins</h2>
+        <p class="kicker">High-impact actions you can start today.</p>
+        <div class="grid">
+          <article class="card" aria-labelledby="qw1">
+            <h3 id="qw1">Bottle & Bag</h3>
+            <p>Carry a reusable water bottle and shopping bag. Skip single-use plastics at kiosks and markets.</p>
+            <ul class="tips">
+              <li>Keep a foldable bag in your backpack or car.</li>
+              <li>Refill where safe; consider a compact filter if needed.</li>
+            </ul>
+            <span class="badge">Waste</span>
+          </article>
+          <article class="card" aria-labelledby="qw2">
+            <h3 id="qw2">Power Down</h3>
+            <p>Switch off and unplug idle devices. Many chargers draw power even when not in use.</p>
+            <ul class="tips">
+              <li>Use a power strip to turn off clusters (TV, decoder, console).</li>
+              <li>Enable energy-saving modes on phones and laptops.</li>
+            </ul>
+            <span class="badge">Energy</span>
+          </article>
+          <article class="card" aria-labelledby="qw3">
+            <h3 id="qw3">Eat Good food</h3>
+            <p>Plan meals, store food properly, and love your leftovers. Food waste = wasted water, fuel, and money.</p>
+            <ul class="tips">
+              <li>Buy what you’ll cook in 2–3 days; freeze remains.</li>
+              <li>Try one plant-based day per week.</li>
+            </ul>
+            <span class="badge">Food</span>
+          </article>
+          <article class="card" aria-labelledby="qw4">
+            <h3 id="qw4">Move Cleaner</h3>
+            <p>Walk, cycle, carpool, or use public transport when possible. Combine errands into one trip.</p>
+            <ul class="tips">
+              <li>Keep tyres properly inflated to save fuel.</li>
+              <li>Service vehicles on schedule to reduce emissions.</li>
+            </ul>
+            <span class="badge">Transport</span>
+          </article>
+        </div>
+
+        <div class="kpi" aria-label="Potential annual savings (typical household)">
+          <div>
+            <strong>₦30,000+</strong>
+            <span>by cutting food waste & smart shopping</span>
+          </div>
+          <div>
+            <strong>150+ kWh</strong>
+            <span>by unplugging idle electronics</span>
+          </div>
+          <div>
+            <strong>100+ kg CO₂e</strong>
+            <span>by shifting short trips to walking/cycling</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="home">
+        <h2>At Home</h2>
+        <p class="kicker">Conserve energy and water without sacrificing comfort.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Energy Efficiency</h3>
+            <ul class="tips">
+              <li>Choose <abbr title="Light-Emitting Diode">LED</abbr> bulbs; they use ~85% less energy than incandescents.</li>
+              <li>Air-dry clothes when possible; clean lint filters to improve dryer efficiency.</li>
+              <li>Set fridges to ~4°C and freezers to −18°C; defrost regularly.</li>
+              <li>Seal gaps around doors/windows to keep rooms cool.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Water Wise</h3>
+            <ul class="tips">
+              <li>Fix leaks immediately (a dripping tap can waste litres daily).</li>
+              <li>Install low‑flow shower heads and faucet aerators.</li>
+              <li>Collect rainwater for gardens or cleaning outdoor spaces.</li>
+              <li>Run full loads in washers; use eco cycles.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Waste Less</h3>
+            <ul class="tips">
+              <li>Sort recyclables (paper, metals, certain plastics) where facilities exist.</li>
+              <li>Compost peels and scraps to enrich soil.</li>
+              <li>Buy durable goods; repair before replacing.</li>
+              <li>Choose products with minimal or returnable packaging.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Home Power Options</h3>
+            <ul class="tips">
+              <li>Consider a small solar kit for lights/charging to reduce generator use.</li>
+              <li>Use surge protectors and energy meters to understand consumption.</li>
+              <li>Set AC to 24–26°C; clean filters monthly for efficiency.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="travel">
+        <h2>On the Go</h2>
+        <p class="kicker">Make lower‑carbon choices when travelling.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Smart Transport</h3>
+            <ul class="tips">
+              <li>Combine trips and plan optimal routes.</li>
+              <li>Use public transit when available; try carpooling for routine commutes.</li>
+              <li>Choose economy flights, travel light, and offset only after reducing where possible.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Low‑Waste Essentials</h3>
+            <ul class="tips">
+              <li>Pack a cutlery set, bottle, and cup to avoid disposables.</li>
+              <li>Refill toiletries in reusable containers.</li>
+              <li>Choose lodgings that embrace energy and water conservation.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="community">
+        <h2>In the Community</h2>
+        <p class="kicker">Scale your impact with others.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Join or Start a Clean‑Up</h3>
+            <p>Neighborhood clean‑ups reduce flooding risks and protect waterways.</p>
+          </article>
+          <article class="card">
+            <h3>Support Local & Seasonal</h3>
+            <p>Buying in‑season produce from local markets lowers transport emissions and supports farmers.</p>
+          </article>
+          <article class="card">
+            <h3>Advocate</h3>
+            <p>Ask schools, workplaces, and places of worship to adopt waste sorting, tree planting, and energy efficiency policies.</p>
+          </article>
+          <article class="card">
+            <h3>Share & Repair</h3>
+            <p>Tool libraries, clothing swaps, and repair cafés extend product life and build community.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="resources">
+        <h2>Resources</h2>
+        <p class="kicker">Learn more and take the next step.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Calculators & Trackers</h3>
+            <ul class="tips">
+              <li>Household energy use spreadsheet (make your own with kWh, hours/day, and cost).</li>
+              <li>Monthly waste audit: track what fills your bin most—then target it.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Shopping Checklist</h3>
+            <ul class="tips">
+              <li>Durable, repairable, recyclable.</li>
+              <li>Low energy use / high efficiency rating.</li>
+              <li>Minimal packaging; refill options available.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Starter Kit</h3>
+            <ul class="tips">
+              <li>Reusable bottle + cup + bag</li>
+              <li>LED bulbs for key rooms</li>
+              <li>Power strip with switch</li>
+              <li>Compact clothesline or rack</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <strong>GreenSteps</strong>
+        <p>Small steps, real impact. Share this page and inspire someone today.</p>
+      </div>
+      <div>
+        <p class="footnote">This site is simple, Built for accessibility and responsive viewing. © <span id="y"></span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // set year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
